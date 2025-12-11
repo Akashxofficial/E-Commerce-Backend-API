@@ -1,0 +1,96 @@
+openapi: 3.0.1
+info:
+  title: Ecommerce API
+  version: "1.0.0"
+paths:
+  /api/products/{id}:
+    delete:
+      summary: Delete product (admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+
+  /api/products/{id}/reviews:
+    post:
+      summary: Add review
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rating:
+                  type: integer
+                comment:
+                  type: string
+      responses:
+        "200":
+          description: Review added
+
+  /api/orders:
+    post:
+      summary: Create order
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      productId:
+                        type: string
+                      quantity:
+                        type: integer
+                shippingAddress:
+                  type: object
+      responses:
+        "201":
+          description: Order created
+
+    get:
+      summary: Get all orders (admin)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+
+  /api/orders/my:
+    get:
+      summary: Get current user's orders
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
